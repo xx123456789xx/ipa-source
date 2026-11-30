@@ -1015,7 +1015,9 @@ def generate(config_path, output, cache_path):
         'description': source.get('description', ''), 'apps': apps, 'news': [],
     }
     if base_url:
-        result.update(website=base_url + '/', iconURL=base_url + '/AltStore-Gallery.png',
+        source_icon = source.get('icon_url') or base_url + '/AltStore-Gallery.png'
+        https_url(source_icon)
+        result.update(website=base_url + '/', iconURL=source_icon,
                       sourceURL=base_url + '/source.json')
     # Only public metadata goes in public/. IPA bytes and credentials are never published.
     write_icons(output, icons)
