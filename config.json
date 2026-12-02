@@ -80,6 +80,12 @@
       "asset_pattern": "*.ipa",
       "include_prereleases": false,
       "enabled": true
+    },
+    {
+      "repo": "ldjx7/multi-agent-account-manager",
+      "asset_pattern": "*.ipa",
+      "include_prereleases": false,
+      "enabled": true
     }
   ]
 }
