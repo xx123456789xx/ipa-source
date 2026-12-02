@@ -74,6 +74,12 @@
       "asset_pattern": "*.ipa",
       "include_prereleases": false,
       "enabled": true
+    },
+    {
+      "repo": "liuliuya2333/LiLite",
+      "asset_pattern": "*.ipa",
+      "include_prereleases": false,
+      "enabled": true
     }
   ]
 }
