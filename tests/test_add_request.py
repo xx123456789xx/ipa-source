@@ -86,4 +86,29 @@ class ProcessTests(unittest.TestCase):
             saved=json.loads(cfg.read_text())
             self.assertEqual(saved['projects'][0],p)
 
+class ValidateCandidateCacheTests(unittest.TestCase):
+    def test_validation_seeds_real_cache(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)/'repo';(root/'.cache').mkdir(parents=True)
+            seed=b'{"schema": 4, "items": {"github:example/app": {}}}'
+            (root/'.cache'/'metadata.json').write_bytes(seed)
+            seen={}
+            def fake_generate(cfg,output,cache_path):
+                seen['cache']=Path(cache_path).read_bytes()
+            with mock.patch.object(module,'ROOT',root), \
+                 mock.patch.object(module.update,'generate',fake_generate):
+                module.validate_candidate({'source':{},'projects':[]})
+            self.assertEqual(seen['cache'],seed)
+
+    def test_validation_without_real_cache_still_runs(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp)/'repo';root.mkdir()
+            seen={}
+            def fake_generate(cfg,output,cache_path):
+                seen['cache_exists']=Path(cache_path).exists()
+            with mock.patch.object(module,'ROOT',root), \
+                 mock.patch.object(module.update,'generate',fake_generate):
+                module.validate_candidate({'source':{},'projects':[]})
+            self.assertFalse(seen['cache_exists'])
+
 if __name__=='__main__':unittest.main()
