@@ -53,9 +53,9 @@ jobs:
           SOURCE_BASE_URL: ${{ steps.pages.outputs.base_url }}
         run: python scripts/update.py
       - name: Push private variant to the vault repository
-      env:
-      VAULT_TOKEN: ${{ secrets.VAULT_TOKEN }}
-  run: python scripts/publish_vault.py
+        env:
+          VAULT_TOKEN: ${{ secrets.VAULT_TOKEN }}
+        run: python scripts/publish_vault.py
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:
@@ -74,3 +74,67 @@ jobs:
       - name: Deploy source and landing page
         id: deployment
         uses: actions/deploy-pages@v4
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
