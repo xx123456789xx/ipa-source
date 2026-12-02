@@ -89,12 +89,25 @@ def project_identity(project):
 
 
 def validate_candidate(config):
-    """Run the production updater against a temporary candidate before committing."""
+    """Run the production updater against a temporary candidate before committing.
+
+    The throwaway cache is seeded with the repository's real metadata cache
+    (restored into the checkout by the workflow) so an existing project
+    whose upstream has gone away keeps its last-good entry — the same
+    fallback a publish run applies — instead of rejecting every unrelated
+    addition. The candidate itself has no cache entry yet, so it is still
+    validated live, end to end.
+    """
     with tempfile.TemporaryDirectory(prefix='ipa-source-request-') as temp:
         root=Path(temp)
         cfg=root/'config.json'
         cfg.write_text(json.dumps(config,ensure_ascii=False,indent=2)+'\n',encoding='utf-8')
-        update.generate(cfg,root/'public',root/'.cache'/'metadata.json')
+        cache=root/'.cache'/'metadata.json'
+        real_cache=ROOT/'.cache'/'metadata.json'
+        if real_cache.is_file():
+            cache.parent.mkdir(parents=True,exist_ok=True)
+            cache.write_bytes(real_cache.read_bytes())
+        update.generate(cfg,root/'public',cache)
 
 
 def process_event_from_data(event,issue_number,config_path=ROOT/'config.json',validate=True,commit=False):
