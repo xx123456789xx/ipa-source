@@ -62,6 +62,18 @@
       "asset_pattern": "*.ipa",
       "include_prereleases": false,
       "enabled": true
+    },
+    {
+      "repo": "81199000/DouDuo",
+      "asset_pattern": "*.ipa",
+      "include_prereleases": false,
+      "enabled": true
+    },
+    {
+      "repo": "Wow-CaiCai/Coda",
+      "asset_pattern": "*.ipa",
+      "include_prereleases": false,
+      "enabled": true
     }
   ]
 }
