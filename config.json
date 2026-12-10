@@ -73,7 +73,7 @@
       "repo": "xx123456789xx/Coda",
       "asset_pattern": "*.ipa",
       "include_prereleases": false,
-      "enabled": true
+      "enabled": false
     },
     {
       "repo": "liuliuya2333/LiLite",
