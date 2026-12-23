@@ -92,6 +92,12 @@
       "asset_pattern": "iap2loc-ios-bundled.ipa",
       "include_prereleases": false,
       "enabled": true
+    },
+    {
+      "repo": "91vrvd/Coda",
+      "asset_pattern": "*.ipa",
+      "include_prereleases": false,
+      "enabled": true
     }
   ]
 }
