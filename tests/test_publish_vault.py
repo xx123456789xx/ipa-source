@@ -1,5 +1,7 @@
 import base64
+import contextlib
 import importlib.util
+import io
 import json
 import os
 from pathlib import Path
@@ -85,9 +87,15 @@ class MainTests(unittest.TestCase):
         push.assert_not_called()
 
     def test_vault_failure_is_a_warning_not_an_error(self):
+        # Capture stdout: the ::warning:: line must not reach the CI log,
+        # or GitHub registers it as a real annotation on every run.
+        out = io.StringIO()
         with mock.patch.dict(os.environ, {'VAULT_TOKEN': 'tok'}, clear=True), \
-             mock.patch.object(module, 'push_variant', side_effect=RuntimeError('boom')):
+             mock.patch.object(module, 'push_variant', side_effect=RuntimeError('boom')), \
+             contextlib.redirect_stdout(out):
             self.assertEqual(module.main(), 0)
+        self.assertIn('::warning::Private vault update failed (RuntimeError)',
+                      out.getvalue())
 
 
 if __name__ == '__main__':
