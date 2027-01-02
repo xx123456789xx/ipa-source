@@ -104,6 +104,10 @@
       "asset_pattern": "*.ipa",
       "include_prereleases": false,
       "enabled": true
+    },
+    {
+      "url": "https://ipak.app/downloads/v0.5.2/ipak-ios.ipa",
+      "enabled": true
     }
   ]
 }
